@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive-degree premise excludes d = 0. The horizon includes t = 0 and all positive lengths.",
+      "clause": "parameters",
+      "conclusion": "One hull is required for each admissible degree and horizon, and the same hull tests every rational pair for that choice.",
+      "definitions": "The binders use naturals and the implication restricts d to the positive naturals. The natural walk length is unrestricted.",
+      "dependencies": "The Lean binders encode these ranges directly and the cited upstream theorem assumes the same strict positivity of d.",
+      "hypotheses": "The implication places the positive-degree premise on the entire hull and realization claim. Graph admissibility is imposed inside the attainable set.",
+      "nonvacuity": "The K(d,d) example gives an admissible graph for every positive d, independently of the chosen t.",
+      "quantifiers": "Both d and t are universal and precede the existential generator set, so witnesses may depend on the fixed degree and length.",
+      "scope_and_credit": "Gray and Johnson’s motivating extension concerns t > 2. The frozen statement also includes 0, 1 and 2 and keeps the degree fixed when forming the range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connected graphs and disjoint unions are both admissible. Empty vertex types and unbalanced partitions are excluded by the stated conditions.",
+      "clause": "graph_class",
+      "conclusion": "Any witness in this graph class can supply its ordered survival pair, with false denoting red and true denoting blue.",
+      "definitions": "Fintype and Nonempty encode finite nonempty vertices. SimpleGraph encodes undirected, loopless adjacency without parallel edges. A Bool-valued map partitions the vertices.",
+      "dependencies": "Gray and Johnson’s Section 2 sets the balanced finite regular class and Section 6 uses disjoint copies. Lean uses the standard Mathlib graph type.",
+      "hypotheses": "IsRegularOfDegree d and equality of the two filtered vertex counts impose exact regularity and equal color class sizes.",
+      "nonvacuity": "K(d,d) with its two parts given opposite colors meets all the graph and coloring hypotheses for every positive d.",
+      "quantifiers": "For each fixed d and t, attainability existentially quantifies over the vertex type, graph and coloring.",
+      "scope_and_credit": "The quantified class is the full class used by Question 15 and agrees with the upstream Attainable definition at lines 94–97.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Membership allows equal coordinates and probabilities zero or one. Every admissible witness gives the unit pair at zero steps.",
+      "clause": "attainable_pairs",
+      "conclusion": "The set contains precisely the ordered pairs of survival probabilities of admissible finite graphs and colorings at the chosen degree and horizon.",
+      "definitions": "The false coordinate denotes red and the true coordinate denotes blue. Membership is expressed by equality with the function giving the two probabilities.",
+      "dependencies": "The definition uses the target's rational probability directly. The upstream Attainable uses its equivalent walk-count probability as shown in Forward.lean.",
+      "hypotheses": "The graph and coloring must meet all the admissibility conditions in the same existential statement that witnesses the pair.",
+      "nonvacuity": "For each admissible d and t, the balanced complete bipartite graph produces a concrete member of the set of rational pairs.",
+      "quantifiers": "At each fixed degree and horizon, a rational pair belongs to the set when some admissible graph and coloring witness it.",
+      "scope_and_credit": "The set varies across graphs and balanced colorings at fixed degree. Gray and Johnson use red first and blue second in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 a walk is a single vertex and the adjacency condition is vacuous. At t = 2, traversing an edge and immediately returning is permitted.",
+      "clause": "walk_count",
+      "conclusion": "The cardinality counts exactly the surviving walks as ordered vertex sequences, with multiplicities arising from different sequences.",
+      "definitions": "The consecutive positions i.castSucc and i.succ must be adjacent in G for every i in Fin t. Every position, including index zero, must have color c.",
+      "dependencies": "Gray and Johnson’s Lemma 2 independently chooses the first and last neighbors. Forward.lean lines 289–324 links its monochromatic count to walks in the original graph.",
+      "hypotheses": "The walk count uses the given graph adjacency. The definition imposes no injectivity or additional endpoint condition.",
+      "nonvacuity": "In a monochromatic component with an edge, the two-step walk out and back is counted, illustrating both vertex and edge repetition.",
+      "quantifiers": "For fixed G, coloring, t and c, the filter ranges over all functions from Fin (t+1) to the vertex type.",
+      "scope_and_credit": "The numerator captures staying in the starting class throughout. It distinguishes survival from just finding the endpoint in that class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For t = 0 the power is one. For positive t a choice of an opposite-color neighbor contributes to the total count but leaves the survival event.",
+      "clause": "probability",
+      "conclusion": "Dividing the count of walks staying in C by the count of all full-graph walks from C gives its exact survival probability.",
+      "definitions": "The denominator is the product of the start class size and d to the power t, with rational casts before division. Each full-graph walk from the class has the same mass.",
+      "dependencies": "The probability normalization agrees with Gray and Johnson’s Section 1 and the full-graph walk-count denominator in Forward.lean lines 304–324.",
+      "hypotheses": "Nonempty vertices and equal class sizes imply a positive class size. Positive d makes the denominator nonzero for every allowed t.",
+      "nonvacuity": "On K(d,d) the class size is d and the denominator is positive, even though for positive t the surviving count is zero.",
+      "quantifiers": "A separate rational probability is defined for each start color at every fixed graph, coloring, degree and horizon.",
+      "scope_and_credit": "The walk uses uniform transitions in the full graph. The same-color subgraph can count surviving walks with the original degree still governing their probability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No transition is chosen at zero steps. The empty step sequence contributes once for each possible start.",
+      "clause": "zero_steps",
+      "conclusion": "The ratio equals one in each coordinate. The rational attainable set at this horizon consists of the single pair (1,1).",
+      "definitions": "For t = 0, Fin (t+1) has one index and Fin t is empty. The surviving count therefore equals the chosen color class size.",
+      "dependencies": "The zero-step case follows from the count and ratio in the target. Forward.lean begins its recursion at one and also proves walkCount_zero.",
+      "hypotheses": "The balance and nonempty-graph hypotheses make both starting class sizes positive, so dividing each count by its class size is valid.",
+      "nonvacuity": "K(d,d) realizes (1,1) at t = 0 for each degree, so the singleton conclusion has a witness.",
+      "quantifiers": "The universal natural t includes zero and the probability computation applies independently to both colors of every admissible graph.",
+      "scope_and_credit": "The README makes the zero-step convention explicit as part of the precise frozen formulation of Question 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident generators collapse to one element of the finite set. Singleton and collinear generator sets are allowed.",
+      "clause": "finite_hull",
+      "conclusion": "A finite rational generator set produces a real polytope for each fixed choice of d and t. The remaining conjuncts determine its rational points and range.",
+      "definitions": "Finset (Bool → ℚ) gives finitely many ordered rational pairs. The image under grayJohnsonRealPair coerces each coordinate into the reals before taking convexHull over ℝ.",
+      "dependencies": "The mathematical construction appears in Upstream.lean lines 161–180 as a finite rational hull of a linear image of the feasible profile frequencies.",
+      "hypotheses": "The only parameter premise is positive degree. The graph class is used for attainability, and no affine-independence premise is imposed on generators.",
+      "nonvacuity": "An attainable pair from K(d,d) lies in the required hull by the next conjunct, which rules out an empty hull for every permitted parameter choice.",
+      "quantifiers": "The existence of generators is inside the universal d and t claim, so the finite generator set can vary with both parameters.",
+      "scope_and_credit": "The finiteness result extends the polygonal structure seen in the two-step theorem and Williams’s exact three-step result. It gives existence of generators at general t.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equivalence covers rational points on the boundary and rational points in lower-dimensional hulls as well as interior rational points.",
+      "clause": "rational_attainment",
+      "conclusion": "The forward direction places every attainable point in the hull. The reverse direction gives a finite graph and coloring for every rational point of the hull.",
+      "definitions": "grayJohnsonRealPair is the coordinatewise rational-to-real embedding and grayJohnsonAttainable uses the original graph probabilities in their red-blue order.",
+      "dependencies": "Upstream.lean lines 99–125 gives the two directions through feasible rational weights, invoking a graph realization theorem for the reverse direction.",
+      "hypotheses": "For a graph to witness attainment it must satisfy the full balanced finite simple regular class, with positive d inherited from the outer binder.",
+      "nonvacuity": "The two endpoint examples with K(d,d) and two monochromatic complete graphs exhibit actual witnesses, including extreme zero and unit probabilities when t is positive.",
+      "quantifiers": "For fixed d, t and the chosen hull, the equivalence ranges over every rational pair z.",
+      "scope_and_credit": "Exact finite realization strengthens the bounding question. The prior general equivalence belongs to Trureturing and the exact t = 3 case appears in Williams.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint inequalities are inclusive. Monochromatic components give the unit endpoint and the two parts of K(d,d) give the zero endpoint at positive t.",
+      "clause": "unit_square",
+      "conclusion": "Each color coordinate is at least zero and at most one, so the entire hull lies in the unit square.",
+      "definitions": "The coordinatewise bounds define the closed real unit square. They apply to rational and irrational points of the real hull.",
+      "dependencies": "The final conjunct of Upstream.lean lines 165–168 supplies the same coordinate inequalities via readout_mem_unitSquare.",
+      "hypotheses": "Membership in the chosen hull is the premise for the bounds, independently of whether y is the probability pair of a finite graph.",
+      "nonvacuity": "Admissible graphs produce points of the hull, and these examples demonstrate that exact zero and one are meaningful values.",
+      "quantifiers": "The unit interval inequalities quantify over every real point y of the chosen hull and over both Bool coordinates.",
+      "scope_and_credit": "Gray and Johnson use the unit square as the range of the two probabilities. The formal bound also covers the full real hull.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the exact hull is the singleton (1,1). At d = 1 and positive t it is the diagonal segment.",
+      "clause": "hull_dimension",
+      "conclusion": "The exact rational membership and real unit-square clauses remain valid for degenerate hulls.",
+      "definitions": "The definition of the real convex hull is used without a noncollinearity or full-dimensionality condition on the generators.",
+      "dependencies": "The finite rational generation and biconditional suffice to accommodate these cases. The upstream theorem has no hull dimension assumption.",
+      "hypotheses": "Nothing in the graph or coloring hypotheses requires a two-dimensional range, and d = 1 and t = 0 meet the stated parameter conditions.",
+      "nonvacuity": "For d = 1, disjoint matching edges with same-color pairs in both colors and mixed edges realize every rational diagonal value by adjusting their counts.",
+      "quantifiers": "For every allowed d and t, the same generator and hull quantifiers allow dimensions zero, one or two.",
+      "scope_and_credit": "The README explicitly permits lower dimension. This is part of the frozen answer’s scope, including the degenerate parameter cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "19392b076a14ddd119a4c35fa5144b2966b9a079966354115932bf14dce512c3",
+  "repository": "lean4human/L4H-20261218-023646-C1E8-ExactWalkSurvivalBoundsInBalancedRegularGraphs",
+  "reviewer_operation": "site-review--kQXZoB_fesuRgj6CxONsYeOw5mXT6fEqzwPf996iBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The ten findings cover the universal parameters, the full admissible graph class, the set of attainable ordered pairs, the walk count and normalization, the zero-step boundary, finite rational generators, both directions of exact rational attainment, the entire real hull’s unit-square bound, and allowed degenerate hulls. Sections 1–3 of Gray and Johnson supply the walk definition and Theorem 3, and Section 6 supplies the Q15 locator. The original asks for an analogous bound. The frozen statement specifies a stronger exact answer. https://arxiv.org/pdf/2307.06054v2#page=16\n\nThe frozen context has revision 1 and state awaiting_review, and admin-references.json also has revision 1. Both frozen source URLs embed the same source SHA 947eb0be293305bee984a0147358a87089bd0d6c and end in the registered README.md and lean/targets/proposition/Target.lean paths. SHA-256 computed from the local Target.lean bytes is 25d59a9eadd4682aab87f7a9953c00c07a29771a0c562719e8329c0799d5b718. The supplied context is the authority for the commit-to-file association in this static review. The two supplied local Lean excerpts and the admin reference give the evidence for the prior-solution citation. The remote commits and any proof receipt were outside the supplied evidence.\n\nThe paired reading entries express the same motivation, credit and contribution. The admin references provide matching English and Chinese citation coordinates for all three entries. In the reviewed README the problem statement and assumptions are English. The Chinese README section is workspace guidance. A separate frozen Chinese problem statement is unverified in the named files.\n\nThe origin entry credits Ron Gray and J. Robert Johnson in arXiv:2307.06054v2, Section 6, Question 15, printed page 16. It records open-as-of 2025-06-09, the arXiv v2 header date, and source year 2025. The dated open status describes the source version. https://arxiv.org/pdf/2307.06054v2#page=16\n\nKada Williams, On Two Questions of Gray and Johnson, arXiv:2612.19418v1, Section 3, Corollary 3 and the final paragraph, printed pages 6–7, gives the exact fixed-d three-step range. In the half with blue survival at most red survival, the generators are (l/d, l³/d³) for integer 0 ≤ l ≤ d and (2l(l+1)/((2l+1)d), 2l²(l+1)²/((2l+1)d³)) for integer 0 < l < d. Swapping colors supplies the reflected half. Corollary 3 includes rational-point attainment via disjoint unions, with copy counts chosen to account for component graph sizes. Section 2 gives α^t ≤ P_t(C) ≤ α for positive t, where α is the common one-step survival. The end of Section 3 describes the range when d varies and leaves the fixed-d piecewise-linear question open for longer walks. For t ≥ 4 it therefore supplies general bounds and constructions, while the cited Trureturing theorem supplies the all-horizons fixed-d exact result. https://arxiv.org/pdf/2612.19418v1#page=7\n\nThe prior-solution reference is Trureturing at f756fd7a6fd9869b09ad875b9114a42b6a8d663d, D5/S3/Combinatorics/Graph/Walks/ColorSurvival/ProbabilityHull.lean, line 161, GrayJohnson.probability_pairs_eq_rational_hull. The supplied Upstream.lean matches the path in its GID and has this declaration on line 161. It proves attainment of exactly the rational points and the full real hull bound. Forward.lean lines 242–260 and 289–324 identify its probability with the exact original-graph walk ratio. For the representation bridge, a length-t walk is identified by its t+1 vertices and consecutive adjacencies, and summing over start vertices and endpoints counts every such sequence once. Regularity gives d^t walks per starting vertex. This establishes the static correspondence between the target’s count and the prior theorem’s probability. A proof adopting that theorem would be a formalization of a credited prior solution. The review establishes source correspondence at the supplied coordinates. https://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Walks/ColorSurvival/ProbabilityHull.lean#L161\n\nThe preceding questions are distinct inventory entries. Q10 asks for the asymptotic two-step range on tori in dimensions at least three, an independent question left undetermined in the cited materials. Q11 asks for independent exact r-covers of the infinite grid. It is independent of Q15 and receives constructions and obstructions in Williams Section 4, including Theorems 4 and 5. Williams reports four unresolved cases with m ≤ 12. Q13 asks for one finite d-regular graph with an independent exact r-cover for every r from zero to d. Gray and Johnson’s note added in proof records a positive written result by Hou Tin Chau, Graphs with Independent Exact r-covers for all r, arXiv:2501.05854, reference [6]. Q12 asks for a sequence with asymptotic two-step range D_d and is answered as a written consequence of Q13 and the implication in Gray and Johnson. For an exact r-cover on a graph H, take d+r copies of H with the cover red and its complement blue, and d−r entirely red copies of H. Edge counting gives a balanced coloring with two-step pair ((d−r)/d, ((d−r)/d)²). This uses 2d copies for each r, so the same finite graph admits all generators and their color swaps. Repeating this block approximates every convex combination by balanced colorings. Theorem 3 gives the reverse containment. Q14 asks for the possible longer-walk pairs on the prescribed tori and points to the asymptotic version. It is independent of Q15 and the cited all-graph hull gives only a bound for it. https://arxiv.org/pdf/2307.06054v2#page=16 https://arxiv.org/pdf/2612.19418v1#page=7 https://arxiv.org/abs/2501.05854",
+  "source_digest": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269",
+  "target_id": "proposition"
+}
