@@ -41,20 +41,22 @@ private noncomputable def grayJohnsonSequenceStep {V : Type} [Fintype V]
         Fin.ext (by simp)
       have h : G.Adj v q.1.1 := (G.mem_neighborFinset v q.1.1).mp q.1.2
       simpa only [hz, Fin.cons_zero, Fin.cons_succ, q.2.2.1] using h
-    · change G.Adj (Fin.cons v q.2.1 j.castSucc.succ) (Fin.cons v q.2.1 j.succ.succ)
+    · change G.Adj
+        ((Fin.cons v q.2.1 : Fin (k + 1 + 1) → V) j.castSucc.succ)
+        ((Fin.cons v q.2.1 : Fin (k + 1 + 1) → V) j.succ.succ)
       simpa only [Fin.cons_succ] using q.2.2.2 j
   left_inv p := by
     apply Subtype.ext
     funext i
     refine Fin.cases ?_ (fun j => ?_) i
-    · change Fin.cons v (fun j => p.1 j.succ) 0 = p.1 0
+    · change (Fin.cons v (fun j => p.1 j.succ) : Fin (k + 1 + 1) → V) 0 = p.1 0
       rw [Fin.cons_zero, p.2.1]
-    · change Fin.cons v (fun j => p.1 j.succ) j.succ = p.1 j.succ
+    · change (Fin.cons v (fun j => p.1 j.succ) : Fin (k + 1 + 1) → V) j.succ = p.1 j.succ
       rw [Fin.cons_succ]
   right_inv q := by
     apply grayJohnson_sequence_sigma_ext
     funext i
-    change Fin.cons v q.2.1 i.succ = q.2.1 i
+    change (Fin.cons v q.2.1 : Fin (k + 1 + 1) → V) i.succ = q.2.1 i
     rw [Fin.cons_succ]
 
 private theorem grayJohnson_card_sigma_finset {V : Type} [Fintype V] [DecidableEq V]
@@ -116,7 +118,8 @@ private noncomputable def grayJohnsonSurvivingSequencesEquiv {V : Type} [Fintype
     induction i using Fin.induction with
     | zero =>
       rw [q.2.2.1]
-      simpa [GrayJohnson.colourClass] using q.1.2
+      have hmem : q.1.1 ∈ Finset.univ.filter (fun x : V => colour x = c) := q.1.2
+      exact (Finset.mem_filter.mp hmem).2
     | succ i ih => exact (q.2.2.2 i).2.symm.trans ih
   left_inv p := Subtype.ext rfl
   right_inv q := grayJohnson_sequence_sigma_ext _ _ rfl
