@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-023646-C1E8-ExactWalkSurvivalBoundsInBalancedRegularGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "25d59a9eadd4682aab87f7a9953c00c07a29771a0c562719e8329c0799d5b718",
+      "source": {
+        "revision": "947eb0be293305bee984a0147358a87089bd0d6c",
+        "path": "README.md",
+        "sha256": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269",
+        "authors": [
+          "Ron Gray",
+          "J. Robert Johnson"
+        ],
+        "locator": "arXiv:2307.06054v2, Section 6, Question 15, printed page 16. See Section 1, printed page 2, and Theorem 3 in Section 3, printed pages 4–5.",
+        "prior_credit": "Ron Gray and J. Robert Johnson posed Question 15 after giving the two-step hull bound. Kada Williams gave the exact three-step range and asked about longer walks. Trureturing gave the finite rational hull and exact realization for all lengths."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$ and each nonnegative integer $t$, let $A_{d,t}$ be the set of pairs $(P_t(R),P_t(B))$ as the graph and balanced coloring vary over the class below. Then there is a finite set $S_{d,t}\\subseteq\\mathbb{Q}^2$ whose real convex hull $K_{d,t}=\\operatorname{conv}_{\\mathbb{R}}(S_{d,t})$ lies in $[0,1]^2$ and satisfies $A_{d,t}=K_{d,t}\\cap\\mathbb{Q}^2$. In particular, every rational point of the hull is attained by a graph and coloring in this class. The hull may have dimension less than two.",
+          "title": "Exact bounds for walk survival in balanced regular graphs",
+          "value": "A single finite rational hull gives sharp degree-dependent linear bounds at each walk length. Formalizing the converse specifies which points are realized by finite simple regular graphs with balanced colors."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$ 和每个非负整数 $t$，令 $A_{d,t}$ 为下述图和着色所能产生的所有概率对 $(P_t(R),P_t(B))$ 组成的集合。存在有限集 $S_{d,t}\\subseteq\\mathbb{Q}^2$，其在实数平面中的凸包 $K_{d,t}=\\operatorname{conv}_{\\mathbb{R}}(S_{d,t})$ 包含于 $[0,1]^2$，并满足 $A_{d,t}=K_{d,t}\\cap\\mathbb{Q}^2$。因此，凸包中的每个有理点都由该类中的某个图及其着色实现。凸包的维数可以小于二。",
+          "title": "平衡二着色正则图中随机游走留在原色类的精确界",
+          "value": "对每种步数，一个有限生成的有理凸包就给出依赖于度数的精确线性界。将逆向结论形式化，可以明确哪些点能由平衡二着色的有限简单正则图实现。"
+        }
+      }
+    }
+  }
 }
