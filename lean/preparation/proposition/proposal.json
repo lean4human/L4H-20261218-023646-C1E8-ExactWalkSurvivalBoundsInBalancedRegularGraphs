@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$ and each nonnegative integer $t$",
+      "id": "parameters",
+      "lean_fragment": "∀ d t : ℕ, 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is finite, nonempty, simple, undirected and $d$-regular. The red and blue classes form a partition of its vertices with $|R|=|B|$. Disjoint unions are allowed.",
+      "id": "graph_class",
+      "lean_fragment": "def grayJohnsonAttainable (d t : ℕ) (z : Bool → ℚ) : Prop := by\n  classical\n  exact ∃ (V : Type) (_ : Fintype V) (_ : Nonempty V) (G : SimpleGraph V)\n      (colour : V → Bool),\n    G.IsRegularOfDegree d ∧\n      grayJohnsonColourClassSize colour false = grayJohnsonColourClassSize colour true ∧\n      (fun c => grayJohnsonSurvivalProbability G colour d t c) = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A_{d,t}$ be the set of pairs $(P_t(R),P_t(B))$ as the graph and balanced coloring vary over the class below.",
+      "id": "attainable_pairs",
+      "lean_fragment": "/-- The false coordinate is red and the true coordinate is blue. -/\ndef grayJohnsonAttainable (d t : ℕ) (z : Bool → ℚ) : Prop := by\n  classical\n  exact ∃ (V : Type) (_ : Fintype V) (_ : Nonempty V) (G : SimpleGraph V)\n      (colour : V → Bool),\n    G.IsRegularOfDegree d ∧\n      grayJohnsonColourClassSize colour false = grayJohnsonColourClassSize colour true ∧\n      (fun c => grayJohnsonSurvivalProbability G colour d t c) = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $W_t(C)$ for the number of length-$t$ walks whose starting vertex and all $t$ arrivals lie in $C$. Walks may repeat vertices and edges.",
+      "id": "walk_count",
+      "lean_fragment": "noncomputable def grayJohnsonSurvivingWalkCount {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (t : ℕ) (c : Bool) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun walk : Fin (t + 1) → V =>\n    (∀ i : Fin t, G.Adj (walk i.castSucc) (walk i.succ)) ∧\n      (∀ i : Fin (t + 1), colour (walk i) = c)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C\\in\\{R,B\\}$, the walk starts uniformly in $C$ and at each step chooses uniformly among all $d$ neighbors in the full graph. Write $W_t(C)$ for the number of length-$t$ walks whose starting vertex and all $t$ arrivals lie in $C$. Walks may repeat vertices and edges. Thus $P_t(C)=W_t(C)/(|C|d^t)$.",
+      "id": "probability",
+      "lean_fragment": "noncomputable def grayJohnsonSurvivalProbability {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (d t : ℕ) (c : Bool) : ℚ :=\n  (grayJohnsonSurvivingWalkCount G colour t c : ℚ) /\n    ((grayJohnsonColourClassSize colour c : ℚ) * (d : ℚ) ^ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t=0$ both coordinates are $1$.",
+      "id": "zero_steps",
+      "lean_fragment": "noncomputable def grayJohnsonSurvivingWalkCount {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (t : ℕ) (c : Bool) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun walk : Fin (t + 1) → V =>\n    (∀ i : Fin t, G.Adj (walk i.castSucc) (walk i.succ)) ∧\n      (∀ i : Fin (t + 1), colour (walk i) = c)).card\n\nnoncomputable def grayJohnsonSurvivalProbability {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (d t : ℕ) (c : Bool) : ℚ :=\n  (grayJohnsonSurvivingWalkCount G colour t c : ℚ) /\n    ((grayJohnsonColourClassSize colour c : ℚ) * (d : ℚ) ^ t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then there is a finite set $S_{d,t}\\subseteq\\mathbb{Q}^2$ whose real convex hull $K_{d,t}=\\operatorname{conv}_{\\mathbb{R}}(S_{d,t})$",
+      "id": "finite_hull",
+      "lean_fragment": "∃ generators : Finset (Bool → ℚ),\n      let K := convexHull ℝ (grayJohnsonRealPair '' (generators : Set (Bool → ℚ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A_{d,t}=K_{d,t}\\cap\\mathbb{Q}^2$. In particular, every rational point of the hull is attained by a graph and coloring in this class.",
+      "id": "rational_attainment",
+      "lean_fragment": "(∀ z : Bool → ℚ, grayJohnsonAttainable d t z ↔ grayJohnsonRealPair z ∈ K) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "lies in $[0,1]^2$",
+      "id": "unit_square",
+      "lean_fragment": "(∀ y ∈ K, ∀ c : Bool, 0 ≤ y c ∧ y c ≤ 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hull may have dimension less than two.",
+      "id": "hull_dimension",
+      "lean_fragment": "∃ generators : Finset (Bool → ℚ),\n      let K := convexHull ℝ (grayJohnsonRealPair '' (generators : Set (Bool → ℚ)))\n      (∀ z : Bool → ℚ, grayJohnsonAttainable d t z ↔ grayJohnsonRealPair z ∈ K) ∧\n        (∀ y ∈ K, ∀ c : Bool, 0 ≤ y c ∧ y c ≤ 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-947eb0be293305bee984a0147358a87089bd0d6c",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact answer for all positive degrees and all nonnegative walk lengths. For each degree and length, the attainable red and blue survival pairs are exactly the rational points of a finite real convex hull in the unit square. The graph class includes all finite nonempty simple undirected regular graphs with a balanced coloring, including disjoint unions. A proof using the pinned Trureturing theorem would formalize that prior solution for this target.",
+      "credit": "Ron Gray and J. Robert Johnson posed Question 15 in Asymmetry of 2-step Transit Probabilities in 2-Coloured Regular Graphs, arXiv:2307.06054v2, Section 6, printed page 16. Kada Williams, On Two Questions of Gray and Johnson, arXiv:2612.19418v1, Section 3, Corollary 3 and its final paragraph, gives the exact three-step region and discusses the longer-walk bounds. Trureturing supplies the prior full-scope solution in GrayJohnson.probability_pairs_eq_rational_hull at commit f756fd7a6fd9869b09ad875b9114a42b6a8d663d.\n\nhttps://arxiv.org/pdf/2307.06054v2#page=16\nhttps://arxiv.org/pdf/2612.19418v1#page=7\nhttps://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Walks/ColorSurvival/ProbabilityHull.lean#L161",
+      "motivation": "Equal red and blue class sizes force the one-step survival probabilities to agree. At longer horizons the two probabilities can differ. Gray and Johnson’s two-step theorem bounds how far apart they can be. Their Question 15 asks for a general bound when the degree and walk length are fixed.",
+      "statement": "For each positive integer $d$ and each nonnegative integer $t$, let $A_{d,t}$ be the set of pairs $(P_t(R),P_t(B))$ as the graph and balanced coloring vary over the class below. Then there is a finite set $S_{d,t}\\subseteq\\mathbb{Q}^2$ whose real convex hull $K_{d,t}=\\operatorname{conv}_{\\mathbb{R}}(S_{d,t})$ lies in $[0,1]^2$ and satisfies $A_{d,t}=K_{d,t}\\cap\\mathbb{Q}^2$. In particular, every rational point of the hull is attained by a graph and coloring in this class. The hull may have dimension less than two.",
+      "title": "Exact bounds for walk survival in balanced regular graphs"
+    },
+    "zh": {
+      "contribution": "目标把适用于所有正整数度数和所有非负整数步数的精确答案写成 Lean 命题。每个度数和步数下，可实现的红蓝存留概率对恰好是单位正方形内某个有限实凸包的有理点。图类涵盖所有红蓝等分着色的有限非空无向简单正则图，允许取不交并。使用固定版本的 Trureturing 定理完成此目标的证明，将把已有解答落实为本题的形式化证明。",
+      "credit": "Ron Gray 和 J. Robert Johnson 在《二着色正则图中两步转移概率的不对称性》（arXiv:2307.06054v2，第 6 节，印刷页码第 16 页）提出第 15 问。Kada Williams 在《关于 Gray 与 Johnson 的两个问题》（arXiv:2612.19418v1，第 3 节推论 3 及末段）给出三步游走的精确区域，并讨论更长游走的界。Trureturing 在提交 f756fd7a6fd9869b09ad875b9114a42b6a8d663d 中的定理 GrayJohnson.probability_pairs_eq_rational_hull 给出了覆盖全部范围的先前解答。\n\nhttps://arxiv.org/pdf/2307.06054v2#page=16\nhttps://arxiv.org/pdf/2612.19418v1#page=7\nhttps://github.com/the-omega-institute/trureturing/blob/f756fd7a6fd9869b09ad875b9114a42b6a8d663d/D5/S3/Combinatorics/Graph/Walks/ColorSurvival/ProbabilityHull.lean#L161",
+      "motivation": "红蓝两类的顶点数相等时，一步游走留在起始颜色类中的概率相同。步数增加后，这两个概率可能不同。Gray 和 Johnson 的两步定理给出了这种差异的界。第 15 问询问固定度数和步数时的一般界。",
+      "statement": "对每个正整数 $d$ 和每个非负整数 $t$，令 $A_{d,t}$ 为下述图和着色所能产生的所有概率对 $(P_t(R),P_t(B))$ 组成的集合。存在有限集 $S_{d,t}\\subseteq\\mathbb{Q}^2$，其在实数平面中的凸包 $K_{d,t}=\\operatorname{conv}_{\\mathbb{R}}(S_{d,t})$ 包含于 $[0,1]^2$，并满足 $A_{d,t}=K_{d,t}\\cap\\mathbb{Q}^2$。因此，凸包中的每个有理点都由该类中的某个图及其着色实现。凸包的维数可以小于二。",
+      "title": "平衡二着色正则图中随机游走留在原色类的精确界"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-023646-C1E8-ExactWalkSurvivalBoundsInBalancedRegularGraphs",
+  "review_scope": {
+    "boundary_cases": "The positive-degree premise makes every step well-defined. At t = 0 the adjacency test is vacuous and the one-vertex sequences give probability one for each color. At t = 1, equal class sizes and equal counts across the cut force a diagonal pair. At d = 1, the graph is a union of edges and the pairs remain diagonal at every horizon. The target allows these lower-dimensional hulls.",
+    "correspondence": {
+      "conclusion": "For each d and t, a finite set of rational pairs generates a real convex hull in the unit square. A rational pair is attainable if and only if its coordinatewise real image lies in that hull. The hull can be a point or a line segment.",
+      "correspondence": "Target.lean gives the class and the probability ratio directly, then uses a finite set of Bool-indexed rational pairs and their real convex hull. Its biconditional gives both the bounding and realization directions. The extra pointwise real inequalities impose the stated unit-square bound on the entire hull.",
+      "definitions": "For either color C, a walk starts uniformly in C and chooses uniformly among all d neighbors of each current vertex in G. Count all vertex sequences of length t+1 with consecutive adjacency in G and with every entry in C, including the start. The resulting probability is the count divided by |C| times d to the power t. The pair has red first and blue second, represented by false and true.",
+      "hypotheses": "For each natural degree d with d > 0 and natural walk length t, vary over every finite nonempty simple undirected d-regular graph and every red-blue partition with equal class sizes. The source permits disconnected graphs and disjoint unions. No fixed vertex count or torus restriction occurs in Question 15.",
+      "reviewer": "site-review--kQXZoB_fesuRgj6CxONsYeOw5mXT6fEqzwPf996iBo",
+      "scope": "The exact rational attainment statement is a strengthened answer to Question 15 as phrased. It concerns varying finite graphs at a fixed degree and step count. It supplies no particular vertex formula for general t and makes no assertion about a prescribed graph or a sequence of tori.",
+      "source_statement": "Gray and Johnson ask in Section 6, Question 15, printed page 16, “Is there a general bound analogous to Theorem 3 for the possible values of Pt (R, B) in a d-regular graph?” Theorem 3 gives the universal two-step containment in D_d. The frozen README states a stronger precise answer, including exact realization of the rational points."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own color class size, walk count, rational probability and attainable set. A proof adapting Trureturing would use GrayJohnson.probability_pairs_eq_rational_hull from ProbabilityHull.lean at the cited pin. Forward.lean supplies the link between its recursive probability and original-graph walk counts in probability_eq_walk_ratio, lines 304–324. The two cited local files show the theorem and this link by inspection. The source review is static.",
+    "domains": "Natural numbers index degree and horizon. Fintype and Nonempty range over finite nonempty vertex sets, SimpleGraph gives undirected simple adjacency, and a map to Bool gives an exhaustive two-color partition. Probabilities and generators are rational. The convex hull and its bounding square are real.",
+    "nonvacuity": "For every positive d, the complete bipartite graph K(d,d) with its parts colored red and blue is a finite balanced witness. It gives (0,0) at t ≥ 1 and (1,1) at t = 0. Two copies of the complete graph on d+1 vertices, each monochromatic in opposite colors, give (1,1) at every horizon. Balance and a nonempty vertex set make both starting classes nonempty, so the positive-degree normalization is nonzero.",
+    "preparer": "site-publication-947eb0be293305bee984a0147358a87089bd0d6c",
+    "reviewer": "site-review--kQXZoB_fesuRgj6CxONsYeOw5mXT6fEqzwPf996iBo",
+    "source_sha256": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269",
+    "target_digest": "25d59a9eadd4682aab87f7a9953c00c07a29771a0c562719e8329c0799d5b718"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ron Gray",
+      "J. Robert Johnson"
+    ],
+    "locator": "arXiv:2307.06054v2, Section 6, Question 15, printed page 16. See Section 1, printed page 2, and Theorem 3 in Section 3, printed pages 4–5.",
+    "path": "README.md",
+    "prior_credit": "Ron Gray and J. Robert Johnson posed Question 15 after giving the two-step hull bound. Kada Williams gave the exact three-step range and asked about longer walks. Trureturing gave the finite rational hull and exact realization for all lengths.",
+    "revision": "947eb0be293305bee984a0147358a87089bd0d6c",
+    "sha256": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269"
+  },
+  "source_digest": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269",
+  "sources": {
+    "README.md": {
+      "sha256": "3b5b70332647242b57fdb9f8b2bde6e192d34071a2eaa886fa609e3b90169269"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n\n\nnoncomputable def grayJohnsonColourClassSize {V : Type} [Fintype V] (colour : V → Bool) (c : Bool) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun v => colour v = c).card\n\n/-- Count the length-t walks in the full graph whose vertices all have colour c. -/\nnoncomputable def grayJohnsonSurvivingWalkCount {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (t : ℕ) (c : Bool) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun walk : Fin (t + 1) → V =>\n    (∀ i : Fin t, G.Adj (walk i.castSucc) (walk i.succ)) ∧\n      (∀ i : Fin (t + 1), colour (walk i) = c)).card\n\nnoncomputable def grayJohnsonSurvivalProbability {V : Type} [Fintype V] (G : SimpleGraph V)\n    (colour : V → Bool) (d t : ℕ) (c : Bool) : ℚ :=\n  (grayJohnsonSurvivingWalkCount G colour t c : ℚ) /\n    ((grayJohnsonColourClassSize colour c : ℚ) * (d : ℚ) ^ t)\n\n/-- The false coordinate is red and the true coordinate is blue. -/\ndef grayJohnsonAttainable (d t : ℕ) (z : Bool → ℚ) : Prop := by\n  classical\n  exact ∃ (V : Type) (_ : Fintype V) (_ : Nonempty V) (G : SimpleGraph V)\n      (colour : V → Bool),\n    G.IsRegularOfDegree d ∧\n      grayJohnsonColourClassSize colour false = grayJohnsonColourClassSize colour true ∧\n      (fun c => grayJohnsonSurvivalProbability G colour d t c) = z\n\ndef grayJohnsonRealPair (z : Bool → ℚ) : Bool → ℝ :=\n  fun c => (z c : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ d t : ℕ, 0 < d →\n    ∃ generators : Finset (Bool → ℚ),\n      let K := convexHull ℝ (grayJohnsonRealPair '' (generators : Set (Bool → ℚ)))\n      (∀ z : Bool → ℚ, grayJohnsonAttainable d t z ↔ grayJohnsonRealPair z ∈ K) ∧\n        (∀ y ∈ K, ∀ c : Bool, 0 ≤ y c ∧ y c ≤ 1)\n\n",
+    "state": "preparing",
+    "target_digest": "25d59a9eadd4682aab87f7a9953c00c07a29771a0c562719e8329c0799d5b718"
+  },
+  "target_id": "proposition"
+}
